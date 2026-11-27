@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">EventRegistration</string>
+    <string name="event_registration_title">The Gundam Base Manila Registration</string>
+    <string name="label_student_email">Student Email</string>
+    <string name="hint_student_email">Enter your student email</string>
+    <string name="button_register">Register</string>
+    <string name="status_empty_email">Enter your student email first.</string>
+    <string name="status_registered">Registered: %1$s</string>
+</resources>
