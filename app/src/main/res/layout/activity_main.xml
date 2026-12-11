@@ -17,32 +17,32 @@
         android:textSize="24sp"
         android:textStyle="bold" />
 
-    <TextView
-        android:id="@+id/tvEmailLabel"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:labelFor="@+id/etEmail"
-        android:text="@string/label_student_email" />
-
     <EditText
-        android:id="@+id/etEmail"
+        android:id="@+id/nameInput"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="48dp"
-        android:autofillHints="emailAddress"
-        android:hint="@string/hint_student_email"
-        android:inputType="textEmailAddress" />
+        android:hint="Full name"
+        android:inputType="textPersonName"
+        android:minHeight="48dp" />
+
+    <EditText
+        android:id="@+id/emailInput"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:hint="Student email"
+        android:inputType="textEmailAddress"
+        android:minHeight="48dp" />
 
     <TextView
-        android:id="@+id/tvStatus"
+        android:id="@+id/statusText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:textSize="16sp" />
 
     <Button
-        android:id="@+id/btnRegister"
+        android:id="@+id/registerButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
