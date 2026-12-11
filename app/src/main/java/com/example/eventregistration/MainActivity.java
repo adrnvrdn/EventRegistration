@@ -1,8 +1,7 @@
 package com.example.eventregistration;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -15,9 +14,13 @@ import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
-    private EditText etEmail;
-    private TextView tvStatus;
-    private Button btnRegister;
+    public static final String EXTRA_NAME = "com.example.eventregistration.EXTRA_NAME";
+    public static final String EXTRA_EMAIL = "com.example.eventregistration.EXTRA_EMAIL";
+
+    private EditText nameInput;
+    private EditText emailInput;
+    private Button registerButton;
+    private TextView statusText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,40 +28,34 @@ public class MainActivity extends AppCompatActivity {
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        if (findViewById(R.id.main) != null) {
+            ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+                Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+                v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+                return insets;
+            });
+        }
 
-        etEmail = findViewById(R.id.etEmail);
-        tvStatus = findViewById(R.id.tvStatus);
-        btnRegister = findViewById(R.id.btnRegister);
+        nameInput = findViewById(R.id.nameInput);
+        emailInput = findViewById(R.id.emailInput);
+        registerButton = findViewById(R.id.registerButton);
+        statusText = findViewById(R.id.statusText);
 
-        etEmail.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (!s.toString().trim().isEmpty()) {
-                    etEmail.setError(null);
-                }
+        registerButton.setOnClickListener(v -> {
+            String name = nameInput.getText().toString().trim();
+            String email = emailInput.getText().toString().trim();
+            if (name.isEmpty()) {
+                statusText.setText("Enter your full name first.");
+                return;
             }
-
-            @Override
-            public void afterTextChanged(Editable s) {}
-        });
-
-        btnRegister.setOnClickListener(v -> {
-            String email = etEmail.getText().toString().trim();
             if (email.isEmpty()) {
-                etEmail.setError(getString(R.string.status_empty_email));
-                tvStatus.setText(R.string.status_empty_email);
-            } else {
-                etEmail.setError(null);
-                tvStatus.setText(getString(R.string.status_registered, email));
+                statusText.setText("Enter your student email first.");
+                return;
             }
+            Intent intent = new Intent(MainActivity.this, RegistrationDetailsActivity.class);
+            intent.putExtra(EXTRA_NAME, name);
+            intent.putExtra(EXTRA_EMAIL, email);
+            startActivity(intent);
         });
     }
 }
